@@ -4,7 +4,7 @@ export const site = {
   name: 'Pranish Pantha',
   title: 'Pranish Pantha · Software Engineer',
   description:
-    'Software engineer at Roblox building data infrastructure for safety. Experienced in Rust, Python, Redis, Lance and Google Cloud.',
+    'Software engineer at Roblox building distributed storage and data infrastructure for safety. Experienced in Rust, Python, Redis, Lance and Google Cloud.',
   url: 'https://pranishpantha.me',
   role: 'Software Engineer at Roblox',
   education: 'CS + Statistics, UNC ’23',

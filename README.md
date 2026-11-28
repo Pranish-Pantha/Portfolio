@@ -33,7 +33,9 @@ draft: false
 ---
 ```
 
-Posts with `draft: true` only appear in `npm run dev`. The Blog link, home-page section and RSS link stay hidden until at least one post is published. `src/content/blog/example-post.md` is a draft template; delete it whenever.
+Posts with `draft: true` only appear in `npm run dev`. The Blog link and home-page section stay hidden until at least one post is published.
+
+For a post published elsewhere, add `externalUrl` (and optionally `publisher`) to the frontmatter and leave the body empty. It's listed like any other post but links out instead of getting its own page; see `src/content/blog/roblox-cache-1-38b-qps.md`. While that is the only post, the header's Blog link goes straight to it.
 
 ## Deploy
 

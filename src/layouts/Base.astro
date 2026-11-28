@@ -19,7 +19,10 @@ const { title, description = site.description, type = 'website', publishedTime }
 const pageTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
-const hasPosts = (await getPosts()).length > 0;
+const posts = await getPosts();
+const hasPosts = posts.length > 0;
+// While the only post is one published elsewhere, "Blog" links straight to it.
+const blogHref = posts.length === 1 && posts[0].data.externalUrl ? posts[0].data.externalUrl : '/blog/';
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -44,9 +47,10 @@ const personJsonLd = {
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {hasPosts && <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />}
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
@@ -91,10 +95,10 @@ const personJsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header hasPosts={hasPosts} />
+    <Header hasPosts={hasPosts} blogHref={blogHref} />
     <main id="main">
       <slot />
     </main>
-    <Footer hasPosts={hasPosts} />
+    <Footer />
   </body>
 </html>

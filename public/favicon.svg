@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    rect { fill: #0f766e; }
-    text { fill: #ffffff; }
-    @media (prefers-color-scheme: dark) { rect { fill: #2dd4bf; } text { fill: #0b0b0d; } }
-  </style>
-  <rect width="64" height="64" rx="14"/>
-  <text x="32" y="43" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" letter-spacing="-1">pp</text>
+  <rect width="64" height="64" rx="14" fill="#18181b"/>
+  <path d="M23 12h13a12 12 0 0 1 0 24h-13z" fill="#2dd4bf"/>
+  <rect x="16" y="12" width="12" height="40" fill="#fafaf9"/>
 </svg>

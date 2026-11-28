@@ -1,11 +1,6 @@
 ---
 import { site } from '../data/site';
 
-interface Props {
-  hasPosts: boolean;
-}
-
-const { hasPosts } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -21,13 +16,6 @@ const year = new Date().getFullYear();
             </a>
           </li>
         ))
-      }
-      {
-        hasPosts && (
-          <li>
-            <a href="/rss.xml">RSS</a>
-          </li>
-        )
       }
     </ul>
   </div>

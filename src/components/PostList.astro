@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/posts';
+import { formatDate, postHref } from '../lib/posts';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
@@ -11,20 +11,38 @@ const { posts } = Astro.props;
 
 <ul class="posts">
   {
-    posts.map((post) => (
-      <li class="reveal">
-        <a href={`/blog/${post.id}/`}>
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-          <span class="text">
-            <span class="title">
-              {post.data.title}
-              {post.data.draft && <span class="draft">draft</span>}
+    posts.map((post) => {
+      const external = Boolean(post.data.externalUrl);
+      return (
+        <li class="reveal">
+          <a href={postHref(post)}>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <span class="text">
+              <span class="title">
+                {post.data.title}
+                {post.data.draft && <span class="draft">draft</span>}
+              </span>
+              <span class="description">{post.data.description}</span>
+              {external && (
+                <span class="source">
+                  {post.data.publisher ?? new URL(post.data.externalUrl!).hostname}
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path
+                      d="M5 11 11 5M6 5h5v5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              )}
             </span>
-            <span class="description">{post.data.description}</span>
-          </span>
-        </a>
-      </li>
-    ))
+          </a>
+        </li>
+      );
+    })
   }
 </ul>
 
@@ -73,6 +91,26 @@ const { posts } = Astro.props;
   .description {
     font-size: 0.925rem;
     color: var(--muted);
+  }
+
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--subtle);
+    transition: color 0.15s ease;
+  }
+  .source svg {
+    transition: transform 0.15s ease;
+  }
+  a:hover .source {
+    color: var(--accent);
+  }
+  a:hover .source svg {
+    transform: translate(1px, -1px);
   }
 
   .draft {

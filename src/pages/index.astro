@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostList from '../components/PostList.astro';
-import portrait from '../assets/pranish.png';
+import portrait from '../assets/pranish.jpg';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { getPosts } from '../lib/posts';
@@ -37,8 +37,7 @@ const recentPosts = posts.slice(0, 3);
     </p>
 
     <p class="lede rise" style="--i: 3">
-      I build data infrastructure for safety, and I’m most at home where software engineering, data and cloud
-      computing meet.
+      Building distributed storage and data infrastructure for safety.
     </p>
 
     <p class="skills rise" style="--i: 4">
@@ -112,9 +111,7 @@ const recentPosts = posts.slice(0, 3);
     height: 4.5rem;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow:
-      0 0 0 3px var(--bg),
-      0 0 0 4px var(--border-strong);
+    box-shadow: 0 0 0 2px var(--border-strong);
   }
 
   h1 {

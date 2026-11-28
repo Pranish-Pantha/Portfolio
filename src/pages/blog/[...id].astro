@@ -1,10 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, getPosts } from '../../lib/posts';
+import { formatDate, getLocalPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
+  const posts = await getLocalPosts();
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
