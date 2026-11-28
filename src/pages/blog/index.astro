@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Notes on data infrastructure, systems and the things I build.">
+  <section class="container page">
+    <h1 class="rise">Blog</h1>
+    <p class="intro rise" style="--i: 1">Notes on data infrastructure, systems and the things I build.</p>
+    <div class="list rise" style="--i: 2">
+      {posts.length > 0 ? <PostList posts={posts} /> : <p class="empty">No posts yet. Check back soon.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(3rem, 10vw, 5rem);
+    padding-bottom: 3rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: -0.035em;
+  }
+
+  .intro {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  .list {
+    margin-top: 2.5rem;
+  }
+
+  .empty {
+    color: var(--subtle);
+  }
+</style>

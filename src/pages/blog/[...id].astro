@@ -1,0 +1,170 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+---
+
+<Base title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.pubDate}>
+  <article class="container post">
+    <a class="back" href="/blog/">← All posts</a>
+
+    <header class="rise">
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} min read</span>
+        {
+          post.data.updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
+              </span>
+            </>
+          )
+        }
+        {post.data.draft && <span class="draft">draft</span>}
+      </p>
+    </header>
+
+    <div class="prose rise" style="--i: 1" data-headings={headings.length}>
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post {
+    padding-top: clamp(2.5rem, 8vw, 4rem);
+    padding-bottom: 3rem;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--subtle);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .back:hover {
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--subtle);
+  }
+
+  .draft {
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* ---------- Markdown content ---------- */
+  .prose {
+    margin-top: 2rem;
+  }
+
+  .prose :global(> * + *) {
+    margin-top: 1.25em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2.25em;
+    font-size: 1.45rem;
+  }
+
+  .prose :global(h3) {
+    margin-top: 1.75em;
+    font-size: 1.15rem;
+  }
+
+  .prose :global(a) {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25rem;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .prose :global(li::marker) {
+    color: var(--subtle);
+  }
+
+  .prose :global(:not(pre) > code) {
+    padding: 0.15em 0.4em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 0.85em;
+  }
+
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent);
+    color: var(--muted);
+  }
+
+  .prose :global(img) {
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin-block: 2.5em;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.925rem;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+</style>
