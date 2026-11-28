@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project reveal">
+  <div class="frame">
+    <Image
+      src={project.image}
+      alt={project.imageAlt}
+      widths={[480, 720, 1080, 1440]}
+      sizes="(max-width: 46rem) calc(100vw - 4rem), 38rem"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="body">
+    <div class="title-row">
+      <h3>
+        <a href={project.href} target="_blank" rel="noopener noreferrer">
+          {project.name}
+          <span class="sr-only">(opens GitHub)</span>
+        </a>
+      </h3>
+      <span class="repo" aria-hidden="true">
+        GitHub
+        <svg viewBox="0 0 16 16" width="14" height="14"
+          ><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+          ></path></svg
+        >
+      </span>
+    </div>
+    <p class="summary">{project.summary}</p>
+    <p class="desc">{project.description}</p>
+    <ul class="tags" aria-label="Built with">
+      {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .project:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+
+  /* Screenshot peeks up out of a soft, gridded backdrop */
+  .frame {
+    position: relative;
+    padding: clamp(1.25rem, 5vw, 2rem) clamp(1.25rem, 5vw, 2rem) 0;
+    aspect-ratio: 16 / 8.4;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse 80% 90% at 50% 100%, var(--glow), transparent 70%),
+      radial-gradient(var(--grid) 1px, transparent 1px) 0 0 / 18px 18px,
+      var(--bg);
+  }
+
+  .frame :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 10px 10px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    background: #fff;
+    box-shadow: 0 -4px 30px -10px rgb(0 0 0 / 0.25);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .project:hover .frame :global(img) {
+    transform: translateY(-6px);
+  }
+
+  .body {
+    padding: 1.25rem clamp(1.25rem, 4vw, 1.5rem) 1.5rem;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Whole card is one link */
+  h3 a {
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .project:has(h3 a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--subtle);
+    transition: color 0.2s ease;
+  }
+  .repo svg {
+    transition: transform 0.2s ease;
+  }
+  .project:hover .repo {
+    color: var(--accent);
+  }
+  .project:hover .repo svg {
+    transform: translate(2px, -2px);
+  }
+
+  .summary {
+    margin-top: 0.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .desc {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.975rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
